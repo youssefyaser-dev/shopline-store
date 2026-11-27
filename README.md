@@ -40,14 +40,14 @@ flask init-db && flask seed
 flask run
 ```
 
-Open http://127.0.0.1:5000. Demo accounts after seeding:
+Open http://127.0.0.1:5000. Sample accounts after seeding:
 
 | Role | Email | Password |
 |---|---|---|
 | Customer | customer@shopline.test | shop12345 |
 | Admin | admin@shopline.test | admin12345 |
 
-Set `SECRET_KEY` and `DATABASE` in the environment for anything beyond a local demo.
+Set `SECRET_KEY` and `DATABASE` in the environment for anything beyond a local run.
 
 ## Tests
 
