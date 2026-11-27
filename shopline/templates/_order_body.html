@@ -1,0 +1,6 @@
+<p><b>{{ t('order_no') }}:</b> {{ o['number'] }} · <span class="tag {{ o['status'] }}">{{ t(o['status']) }}</span></p>
+<table class="table">
+  {% for it in items %}<tr><td>{{ pick(it, 'name') }} × {{ it['qty'] }}</td><td class="num">{{ money(it['unit_price'] * it['qty']) }}</td></tr>{% endfor %}
+</table>
+{% set totals = {'subtotal': o['subtotal'], 'discount': o['discount'], 'shipping': o['shipping'], 'tax': o['tax'], 'total': o['total']} %}
+{% include '_totals.html' %}

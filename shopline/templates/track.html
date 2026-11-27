@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ t('track') }}</h1>
+<form method="post" class="card pad form narrow">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  <label>{{ t('order_no') }}<input name="number" required placeholder="SL-XXXXXX"></label>
+  <label>{{ t('email') }}<input type="email" name="email" required></label>
+  <button class="btn primary">{{ t('track') }}</button>
+</form>
+{% if o %}<div class="card pad">{% include '_order_body.html' %}</div>{% elif searched %}<p class="err">{{ t('not_found') }}</p>{% endif %}
+{% endblock %}

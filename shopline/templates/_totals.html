@@ -1,0 +1,7 @@
+<dl class="totals">
+  <dt>{{ t('subtotal') }}</dt><dd>{{ money(totals.subtotal) }}</dd>
+  {% if totals.discount %}<dt>{{ t('discount') }}</dt><dd class="ok">−{{ money(totals.discount) }}</dd>{% endif %}
+  <dt>{{ t('shipping') }}</dt><dd>{{ t('free') if totals.shipping == 0 else money(totals.shipping) }}</dd>
+  <dt>{{ t('tax') }}</dt><dd>{{ money(totals.tax) }}</dd>
+  <dt class="grand">{{ t('total') }}</dt><dd class="grand">{{ money(totals.total) }}</dd>
+</dl>

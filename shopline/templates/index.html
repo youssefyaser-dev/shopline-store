@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="filters">
+  <a class="chip {{ 'on' if not cat }}" href="{{ url_for('shop.index', q=q, sort=sort) }}">{{ t('all') }}</a>
+  {% for c in cats %}<a class="chip {{ 'on' if cat == c['slug'] }}" href="{{ url_for('shop.index', cat=c['slug'], q=q, sort=sort) }}">{{ pick(c, 'name') }}</a>{% endfor %}
+  <form class="sortform" method="get">
+    <input type="hidden" name="q" value="{{ q }}"><input type="hidden" name="cat" value="{{ cat }}">
+    <label>{{ t('sort') }} <select name="sort" onchange="this.form.submit()">
+      {% for k in ['newest', 'price_low', 'price_high'] %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ t(k) }}</option>{% endfor %}
+    </select></label>
+  </form>
+</div>
+{% if products %}
+<section class="grid">{% for p in products %}{% include '_card.html' %}{% endfor %}</section>
+{% else %}<p class="empty">{{ t('no_results') }}</p>{% endif %}
+{% if pages > 1 %}
+<nav class="pager">
+  {% if page > 1 %}<a href="{{ url_for('shop.index', q=q, cat=cat, sort=sort, page=page - 1) }}">{{ t('prev') }}</a>{% endif %}
+  <span>{{ t('page') }} {{ page }} / {{ pages }}</span>
+  {% if page < pages %}<a href="{{ url_for('shop.index', q=q, cat=cat, sort=sort, page=page + 1) }}">{{ t('next') }}</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

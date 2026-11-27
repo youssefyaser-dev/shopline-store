@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ t('cart') }}</h1>
+{% for kind, pid in notes %}<div class="flash">{{ t('note_' ~ kind) }}</div>{% endfor %}
+{% if not lines %}<p class="empty">{{ t('empty_cart') }}</p>
+{% else %}
+<div class="two">
+  <table class="table">
+    {% for l in lines %}
+    <tr>
+      <td><img class="thumb" src="{{ url_for('shop.image', pid=l.product['id']) }}" alt=""></td>
+      <td><a href="{{ url_for('shop.product', pid=l.product['id']) }}">{{ pick(l.product, 'name') }}</a><br><small>{{ money(l.product['price']) }}</small></td>
+      <td>
+        <form method="post" action="{{ url_for('shop.cart_set', pid=l.product['id']) }}" class="row">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+          <input type="number" name="qty" value="{{ l.qty }}" min="0" max="{{ [l.product['stock'], 20]|min }}" class="qty"><button class="btn">{{ t('update') }}</button>
+        </form>
+      </td>
+      <td class="num">{{ money(l.line_total) }}</td>
+      <td><form method="post" action="{{ url_for('shop.cart_set', pid=l.product['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="qty" value="0"><button class="linkbtn">{{ t('remove') }}</button></form></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <aside class="summary card pad">
+    <form method="post" action="{{ url_for('shop.cart_coupon') }}" class="row">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <input name="code" placeholder="{{ t('coupon') }}" value="{{ session.get('coupon', '') }}">
+      <button class="btn">{{ t('apply') }}</button>
+    </form>
+    {% if coupon %}<p class="ok">{{ coupon['code'] }} ✓</p>{% elif coupon_error %}<p class="err">{{ t('coupon_' ~ coupon_error) }}</p>{% endif %}
+    {% include '_totals.html' %}
+    {% if totals.shipping > 0 %}<p class="muted">{{ t('free_over', amount=money(free_over)) }}</p>{% endif %}
+    <a class="btn primary block" href="{{ url_for('shop.checkout') }}">{{ t('checkout') }}</a>
+  </aside>
+</div>
+{% endif %}
+{% endblock %}

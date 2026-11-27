@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ t('checkout') }}</h1>
+{% if order_error %}<div class="flash err">{{ t('order_err_' ~ order_error) }}</div>{% endif %}
+<div class="two">
+  <form method="post" class="card pad form">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    {% macro field(name, label, type='text') %}
+      <label>{{ label }}<input type="{{ type }}" name="{{ name }}" value="{{ form.get(name, '') }}" {{ 'aria-invalid=true' if errors.get(name) }}></label>
+      {% if errors.get(name) %}<p class="err">{{ t('err_' ~ errors[name]) }}</p>{% endif %}
+    {% endmacro %}
+    {{ field('name', t('name')) }}{{ field('email', t('email'), 'email') }}{{ field('phone', t('phone'), 'tel') }}
+    <label>{{ t('governorate') }}
+      <select name="governorate">{% for g in governorates %}<option value="{{ g }}" {{ 'selected' if form.governorate == g }}>{{ gov_label(g) }}</option>{% endfor %}</select></label>
+    {{ field('address', t('address')) }}
+    <fieldset><legend>{{ t('payment') }}</legend>
+      <label class="check"><input type="radio" name="payment_method" value="cod" {{ 'checked' if form.payment_method == 'cod' }}> {{ t('cod') }}</label>
+      <label class="check"><input type="radio" name="payment_method" value="transfer" {{ 'checked' if form.payment_method == 'transfer' }}> {{ t('transfer') }}</label>
+    </fieldset>
+    <button class="btn primary block">{{ t('place_order') }}</button>
+  </form>
+  <aside class="summary card pad">
+    {% for l in lines %}<p class="row between"><span>{{ pick(l.product, 'name') }} × {{ l.qty }}</span><b>{{ money(l.line_total) }}</b></p>{% endfor %}
+    {% include '_totals.html' %}
+  </aside>
+</div>
+{% endblock %}

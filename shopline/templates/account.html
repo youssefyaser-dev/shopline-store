@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ t('my_orders') }}</h1>
+{% for o in orders %}<div class="card pad"><p class="row between"><b>{{ o['number'] }}</b><span class="tag {{ o['status'] }}">{{ t(o['status']) }}</span></p><p class="muted">{{ o['created_at'] }} · {{ money(o['total']) }}</p></div>
+{% else %}<p class="empty">{{ t('no_results') }}</p>{% endfor %}
+{% endblock %}

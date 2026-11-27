@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post" class="card pad form narrow">
+  <h1>{{ t('login') }}</h1>
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  {% if error %}<p class="err">{{ t('err_bad_credentials') }}</p>{% endif %}
+  <label>{{ t('email') }}<input type="email" name="email" required></label>
+  <label>{{ t('password') }}<input type="password" name="password" required></label>
+  <button class="btn primary block">{{ t('login') }}</button>
+  <p>{{ t('no_account') }} <a href="{{ url_for('account.register') }}">{{ t('register') }}</a></p>
+</form>
+{% endblock %}

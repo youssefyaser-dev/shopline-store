@@ -1,0 +1,12 @@
+<article class="card">
+  <a href="{{ url_for('shop.product', pid=p['id']) }}"><img src="{{ url_for('shop.image', pid=p['id']) }}" alt="{{ pick(p, 'name') }}" loading="lazy"></a>
+  <div class="body">
+    <a class="name" href="{{ url_for('shop.product', pid=p['id']) }}">{{ pick(p, 'name') }}</a>
+    <div class="price">{{ money(p['price']) }}</div>
+    {% if p['stock'] <= 0 %}<span class="tag out">{{ t('out_of_stock') }}</span>
+    {% else %}
+      {% if p['stock'] <= 5 %}<span class="tag low">{{ t('only_left', n=p['stock']) }}</span>{% endif %}
+      <form method="post" action="{{ url_for('shop.cart_add', pid=p['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}"><button class="btn">{{ t('add_to_cart') }}</button></form>
+    {% endif %}
+  </div>
+</article>
