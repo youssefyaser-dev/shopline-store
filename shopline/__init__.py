@@ -57,6 +57,6 @@ def create_app(config=None):
     def seed_cmd():
         from .seed import seed
         seed()
-        print('demo data loaded')
+        print('sample data loaded')
 
     return app

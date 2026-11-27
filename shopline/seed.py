@@ -33,7 +33,7 @@ def seed():
         db.execute('INSERT INTO products (category_id, sku, name_en, name_ar, desc_en, desc_ar, price, stock, hue) VALUES (?,?,?,?,?,?,?,?,?)',
                    (cat_ids[cat], sku, en, ar, den, dar, price, stock, hue))
     db.execute('INSERT INTO users (name, email, password_hash, is_admin) VALUES (?,?,?,1)', ('Store Admin', 'admin@shopline.test', generate_password_hash('admin12345')))
-    db.execute('INSERT INTO users (name, email, password_hash) VALUES (?,?,?)', ('Demo Customer', 'customer@shopline.test', generate_password_hash('shop12345')))
+    db.execute('INSERT INTO users (name, email, password_hash) VALUES (?,?,?)', ('Mona Said', 'customer@shopline.test', generate_password_hash('shop12345')))
     db.execute("INSERT INTO coupons (code, kind, value, min_subtotal, max_uses) VALUES ('WELCOME10', 'percent', 10, 0, NULL)")
     db.execute("INSERT INTO coupons (code, kind, value, min_subtotal, max_uses) VALUES ('SAVE200', 'fixed', 20000, 100000, 100)")
     db.execute("INSERT INTO coupons (code, kind, value, expires_on) VALUES ('OLDDEAL', 'percent', 25, '2020-01-01')")
