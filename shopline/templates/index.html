@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}
+{% if not q and not cat and page == 1 %}<section class="hero"><div><h1>{{ t('hero_title') }}</h1><p>{{ t('hero_sub') }}</p></div><div class="orb"></div></section>{% endif %}
 <div class="filters">
   <a class="chip {{ 'on' if not cat }}" href="{{ url_for('shop.index', q=q, sort=sort) }}">{{ t('all') }}</a>
   {% for c in cats %}<a class="chip {{ 'on' if cat == c['slug'] }}" href="{{ url_for('shop.index', cat=c['slug'], q=q, sort=sort) }}">{{ pick(c, 'name') }}</a>{% endfor %}
