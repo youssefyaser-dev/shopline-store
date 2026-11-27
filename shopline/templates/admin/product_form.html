@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'admin/_nav.html' %}
+<form method="post" class="card pad form narrow">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  {% for f, label in [('sku', 'SKU'), ('name_en', 'Name (EN)'), ('name_ar', 'الاسم (AR)'), ('desc_en', 'Description (EN)'), ('desc_ar', 'الوصف (AR)')] %}
+    <label>{{ label }}<input name="{{ f }}" value="{{ form.get(f, '') }}"></label>{% if errors.get(f) %}<p class="err">{{ t('err_' ~ errors[f]) }}</p>{% endif %}
+  {% endfor %}
+  <label>{{ t('category') }}<select name="category_id">{% for c in cats %}<option value="{{ c['id'] }}" {{ 'selected' if form.get('category_id') == c['id'] }}>{{ c['name_en'] }}</option>{% endfor %}</select></label>
+  <label>EGP<input name="price" value="{{ '%.2f'|format(form.get('price', 0) / 100) if form.get('price') is number else form.get('price', '') }}"></label>{% if errors.get('price') %}<p class="err">{{ t('err_invalid') }}</p>{% endif %}
+  <label>Stock<input name="stock" value="{{ form.get('stock', 0) }}"></label>{% if errors.get('stock') %}<p class="err">{{ t('err_invalid') }}</p>{% endif %}
+  <label>Hue (0-359)<input name="hue" type="number" min="0" max="359" value="{{ form.get('hue', 220) }}"></label>
+  <label class="check"><input type="checkbox" name="active" {{ 'checked' if form.get('active') }}> Active</label>
+  <button class="btn primary">{{ t('save') }}</button>
+</form>
+{% endblock %}

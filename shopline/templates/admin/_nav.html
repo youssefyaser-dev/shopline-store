@@ -1,0 +1,5 @@
+<nav class="tabs">
+  {% for ep, key in [('admin.dashboard', 'dashboard'), ('admin.products', 'products'), ('admin.orders', 'orders'), ('admin.coupons', 'coupons')] %}
+    <a class="{{ 'on' if request.endpoint == ep }}" href="{{ url_for(ep) }}">{{ t(key) }}</a>
+  {% endfor %}
+</nav>

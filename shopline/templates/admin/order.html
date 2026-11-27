@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'admin/_nav.html' %}
+<div class="card pad">
+  {% if error %}<p class="err">{{ t('order_err_' ~ error) }}</p>{% endif %}
+  {% include '_order_body.html' %}
+  <p class="muted">{{ o['customer_name'] }} · {{ o['email'] }} · {{ o['phone'] }}<br>{{ o['address'] }}, {{ gov_label(o['governorate']) }} · {{ t(o['payment_method']) }}</p>
+  <form method="post" class="row">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    {% for s in next_states %}<button class="btn {{ 'danger' if s == 'cancelled' else 'primary' }}" name="status" value="{{ s }}">→ {{ t(s) }}</button>{% endfor %}
+  </form>
+</div>
+{% endblock %}

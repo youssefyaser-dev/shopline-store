@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'admin/_nav.html' %}
+{% if error %}<p class="err">{{ t('err_' ~ error) }}</p>{% endif %}
+<form method="post" class="card pad row wrap">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="create">
+  <input name="code" placeholder="CODE" required>
+  <select name="kind"><option value="percent">%</option><option value="fixed">EGP</option></select>
+  <input name="value" type="number" min="1" placeholder="Value" required>
+  <input name="min_subtotal" type="number" min="0" placeholder="Min subtotal">
+  <input name="max_uses" type="number" min="1" placeholder="Max uses">
+  <input name="expires_on" type="date">
+  <button class="btn primary">{{ t('save') }}</button>
+</form>
+<table class="table card">
+  {% for c in coupons %}<tr class="{{ '' if c['active'] else 'dim' }}"><td><b>{{ c['code'] }}</b></td><td>{{ c['value'] ~ '%' if c['kind'] == 'percent' else money(c['value']) }}</td><td>≥ {{ money(c['min_subtotal']) }}</td><td>{{ c['used'] }}{{ ' / ' ~ c['max_uses'] if c['max_uses'] }}</td><td>{{ c['expires_on'] or '' }}</td>
+  <td><form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="{{ c['id'] }}"><button class="linkbtn">{{ 'Disable' if c['active'] else 'Enable' }}</button></form></td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'admin/_nav.html' %}
+<p class="filters">
+  <a class="chip {{ 'on' if not status }}" href="{{ url_for('admin.orders') }}">{{ t('all') }}</a>
+  {% for s in ['pending', 'paid', 'shipped', 'delivered', 'cancelled'] %}<a class="chip {{ 'on' if status == s }}" href="{{ url_for('admin.orders', status=s) }}">{{ t(s) }}</a>{% endfor %}
+  <a class="btn" href="{{ url_for('admin.orders_csv') }}">{{ t('export_csv') }}</a>
+</p>
+<table class="table card">
+  {% for o in orders %}<tr><td><a href="{{ url_for('admin.order_detail', oid=o['id']) }}">{{ o['number'] }}</a></td><td>{{ o['customer_name'] }}</td><td>{{ gov_label(o['governorate']) }}</td><td class="num">{{ money(o['total']) }}</td><td><span class="tag {{ o['status'] }}">{{ t(o['status']) }}</span></td></tr>{% else %}<tr><td class="muted">{{ t('no_results') }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

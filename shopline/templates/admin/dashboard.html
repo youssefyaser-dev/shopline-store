@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'admin/_nav.html' %}
+<section class="kpis">
+  <div class="card pad"><small>{{ t('revenue') }}</small><div class="big">{{ money(revenue['s']) }}</div></div>
+  <div class="card pad"><small>{{ t('orders') }}</small><div class="big">{{ revenue['n'] }}</div></div>
+  <div class="card pad"><small>{{ t('low_stock') }}</small><div class="big">{{ low|length }}</div></div>
+</section>
+<section class="two">
+  <div class="card pad"><h3>{{ t('orders_by_status') }}</h3>
+    {% set mx = (by_status.values()|list + [1])|max %}
+    {% for s in ['pending', 'paid', 'shipped', 'delivered', 'cancelled'] %}
+      <div class="bar"><span>{{ t(s) }}</span><div class="track"><div class="fill {{ s }}" style="width: {{ (by_status.get(s, 0) / mx * 100)|round }}%"></div></div><b>{{ by_status.get(s, 0) }}</b></div>
+    {% endfor %}
+  </div>
+  <div class="card pad"><h3>{{ t('top_products') }}</h3>
+    <table class="table">{% for r in top %}<tr><td>{{ pick(r, 'name') }}</td><td class="num">{{ r['units'] }} {{ t('units') }}</td><td class="num">{{ money(r['sales']) }}</td></tr>{% else %}<tr><td class="muted">{{ t('no_results') }}</td></tr>{% endfor %}</table>
+  </div>
+</section>
+<section class="card pad"><h3>{{ t('low_stock') }}</h3>
+  <table class="table">{% for p in low %}<tr><td>{{ p['sku'] }}</td><td>{{ pick(p, 'name') }}</td><td class="num {{ 'err' if p['stock'] == 0 }}">{{ p['stock'] }}</td><td><a href="{{ url_for('admin.product_edit', pid=p['id']) }}">{{ t('edit') }}</a></td></tr>{% endfor %}</table>
+</section>
+{% endblock %}

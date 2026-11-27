@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'admin/_nav.html' %}
+<p><a class="btn primary" href="{{ url_for('admin.product_edit') }}">+ {{ t('new_product') }}</a></p>
+<table class="table card">
+  {% for p in products %}<tr class="{{ '' if p['active'] else 'dim' }}"><td>{{ p['sku'] }}</td><td>{{ pick(p, 'name') }}</td><td>{{ p['cat'] }}</td><td class="num">{{ money(p['price']) }}</td><td class="num">{{ p['stock'] }}</td><td><a href="{{ url_for('admin.product_edit', pid=p['id']) }}">{{ t('edit') }}</a></td></tr>{% endfor %}
+</table>
+{% endblock %}
